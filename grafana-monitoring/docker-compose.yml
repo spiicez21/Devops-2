@@ -19,6 +19,16 @@ services:
     networks:
       - monitoring
 
+  react-app:
+    build: ./react-app
+    container_name: react-app
+    ports:
+      - "5173:80"
+    depends_on:
+      - prometheus
+    networks:
+      - monitoring
+
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
