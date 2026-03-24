@@ -3,7 +3,7 @@ services:
     image: prom/prometheus:latest
     container_name: mon-prometheus
     ports:
-      - "9091:9090"
+      - "${PROMETHEUS_PORT:-9091}:9090"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml
@@ -14,7 +14,7 @@ services:
     image: prom/node-exporter:latest
     container_name: mon-node-exporter
     ports:
-      - "9101:9100"
+      - "${NODE_EXPORTER_PORT:-9101}:9100"
     networks:
       - monitoring
 
@@ -22,7 +22,7 @@ services:
     image: prom/blackbox-exporter:latest
     container_name: mon-blackbox
     ports:
-      - "9115:9115"
+      - "${BLACKBOX_PORT:-9115}:9115"
     networks:
       - monitoring
 
@@ -30,7 +30,7 @@ services:
     build: ./react-app
     container_name: react-app
     ports:
-      - "5174:80"
+      - "${REACT_APP_PORT:-5174}:80"
     depends_on:
       - prometheus
     networks:
