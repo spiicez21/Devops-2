@@ -24,3 +24,11 @@ groups:
           severity: critical
         annotations:
           summary: "Node exporter is unreachable"
+
+      - alert: ColorSpicezDown
+        expr: probe_success{app="color-spicez"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "color-spicez app is unreachable"
